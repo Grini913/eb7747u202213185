@@ -135,6 +135,3 @@ The REST API is documented using OpenAPI specifications.
 
 The documentation describes the available operations, request structures, response formats, and possible HTTP status codes.
 
-## License
-
-This project was developed for academic purposes as part of the Open Source course at Universidad Peruana de Ciencias Aplicadas (UPC).
