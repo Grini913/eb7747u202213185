@@ -10,7 +10,7 @@ The platform follows Domain-Driven Design (DDD), Layered Architecture, and CQRS 
 
 ## Authorship
 
-- **Author:** Ingrid Melani Medina Medina
+- **Author:** Ingrid Melani Medina Merma
 - **Student Code:** `U202213185
 - **NRC:** `7747
 
@@ -89,18 +89,6 @@ The application enforces the following business rules:
 - Future request timestamps are not allowed.
 - Rejected booking requests are not persisted.
 
-### Booking Processing
-
-When a valid booking is registered:
-
-1. The system validates the associated cold room.
-2. It verifies the room's eligibility, capacity unit, and available capacity.
-3. It persists the storage booking.
-4. After obtaining the generated booking ID, it publishes a `StorageBookingCreatedEvent`.
-5. A synchronous event handler revalidates the cold room and updates its available capacity.
-6. The booking registration and cold room update are committed within a single transaction.
-
-Optimistic locking using `@Version` ensures data consistency when multiple requests attempt to reserve the same cold room concurrently.
 
 ## API Endpoints
 
