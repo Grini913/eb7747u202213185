@@ -1,24 +1,10 @@
 package com.coldchain.storage.platform.u202213185.eb7747u202213185.storage.domain.model.aggregates;
 
-import java.util.regex.Pattern;
+import com.coldchain.storage.platform.u202213185.eb7747u202213185.storage.domain.model.valueObjects.ColdRoomCode;
 
-public record ColdRoom(String value) {
-    private static final Pattern PATTERN =
-            Pattern.compile("^CC-\\d{4}-\\d{4}$");
-
-    public ColdRoom {
-        if (value == null) {
-            throw new IllegalArgumentException(
-                    "Incident code cannot be null."
-            );
-        }
-
-        value = value.trim();
-
-        if (!PATTERN.matcher(value).matches()) {
-            throw new IllegalArgumentException(
-                    "Invalid incident code format."
-            );
-        }
-    }
+public class ColdRoom{
+    private Long id;
+    private ColdRoomCode roomCode;
+    private String locationCode;
+    private StorageCapacity availableCapacity;
 }
