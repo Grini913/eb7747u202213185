@@ -2,6 +2,7 @@ package com.coldchain.storage.platform.u202213185.eb7747u202213185.storage.domai
 
 public enum BookingStatus {
     PENDING,
-    CONFIRMED,
-    CANCELLED
+    CANCELLED,
+    REJECTED,
+    COMPLETED
 }
